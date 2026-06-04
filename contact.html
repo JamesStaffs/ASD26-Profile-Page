@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - James Stanley</title>
+</head>
+<body>
+    <h1>Contact James</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <form id="contact_form" method="POST" action="https://webhook.site/b7fcd064-2287-46af-a710-460a53dee30a">
+        <p>
+            <label for="fullname">Full name:</label>
+            <input type="text" name="fullname" id="fullname" required>
+        </p>
+
+        <p>
+            <label for="email">Email address:</label>
+            <input type="email" name="email" id="email" required>
+        </p>
+
+        <p>
+            <label for="customer_reference">Cusomer reference:</label>
+            <input type="number" name="customer_reference" id="customer_reference" maxlength="5">
+        </p>
+
+        <p>
+            <label for="reply_required">Request reply:</label>
+            <input type="checkbox" name="reply_required" id="reply_required">
+        </p>
+
+        <p>
+            <label for="priority">Priority</label>
+            <select name="priority" id="priority">
+                <option value="0">Low</option>
+                <option value="1" selected>Normal</option>
+                <option value="2">High</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="message">Message:</label>
+            <textarea name="message" id="message" required></textarea>
+        </p>
+
+        <p>
+            <input type="submit" value="Send">
+        </p>
+    </form>
+    <script src="contact.js"></script>
+</body>
+</html>
