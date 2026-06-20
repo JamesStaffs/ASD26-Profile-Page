@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - James Stanley</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Contact James</h1>
@@ -15,7 +16,7 @@
         </ul>
     </nav>
 
-    <form id="contact_form" method="POST" action="https://webhook.site/b7fcd064-2287-46af-a710-460a53dee30a">
+    <form id="contact-form" method="POST" action="https://webhook.site/d64d9238-a9e4-4aa6-9065-0de1edd027ad">
         <p>
             <label for="fullname">Full name:</label>
             <input type="text" name="fullname" id="fullname" required>
@@ -54,6 +55,17 @@
             <input type="submit" value="Send">
         </p>
     </form>
+
+    <section id="form-success" class="hidden">
+        <h2>Thank you</h2>
+        <p>Your message has been sent successfully!</p>
+    </section>
+
+    <section id="form-error" class="hidden">
+        <h2>Sorry</h2>
+        <p>There was an error sending your message. Please try again later.</p>
+    </section>
+
     <script src="contact.js"></script>
 </body>
 </html>

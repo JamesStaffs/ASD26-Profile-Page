@@ -1,0 +1,7 @@
+#form-success, #form-error {
+    border: 1px dotted #555;
+}
+
+.hidden {
+    display: none;
+}
