@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact (React) - James Stanley</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Contact James</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact-react.html">Contact (React)</a></li>
+        </ul>
+    </nav>
+
+    <div id="root"></div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19",
+          "react-dom/client": "https://esm.sh/react-dom@19/client"
+        }
+      }
+    </script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel" data-type="module" src="./components/ContactReact.jsx"></script>
+
+    <script type="text/babel" data-type="module">
+      import React from "react";
+      import { createRoot } from "react-dom/client";
+
+      const mount = () => {
+        const root = createRoot(document.getElementById("root"));
+        root.render(React.createElement(window.ContactReact));
+      };
+
+      if (window.ContactReact) {
+        mount();
+      } else {
+        window.addEventListener("ContactReactReady", mount, { once: true });
+      }
+    </script>
+</body>
+</html>
+

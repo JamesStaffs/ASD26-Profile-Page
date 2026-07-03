@@ -17,28 +17,31 @@ const handleFormSubmission = async (e) => {
         message: e.target.querySelector("#message").value
     };
 
-    const jsonEncodedData = JSON.stringify(formData);
+    try {
+        const jsonEncodedData = JSON.stringify(formData);
 
-    const response = await fetch(e.target.action, {
-        method: e.target.method,
-        body: jsonEncodedData
-    });
+        const response = await fetch(e.target.action, {
+            method: e.target.method,
+            body: jsonEncodedData
+        });
 
-    if (!response.ok) {
+        if (!response.ok) {
+            throw new Error(`Server error: ${response.status}`);
+        }
+        
+        const result = await response.json();
+        if(!result.success) {
+            throw new Error(`Result error: ${result.error}`);
+        }
+
+        console.log('success: result', result);
+        formSuccess.classList.remove('hidden');
+
+        e.target.reset();
+    } catch (error) {
         formError.classList.remove('hidden');
-        throw new Error(`Server error: ${response.status}`);
+        console.error(error);
     }
-    
-    const result = await response.json();
-    if(!result.success) {
-        formError.classList.remove('hidden');
-        throw new Error(`Result error: ${result.error}`);
-    }
-
-    console.log('success: result', result);
-    formSuccess.classList.remove('hidden');
-
-    e.target.reset();
 };
 
 contactForm.addEventListener("submit", handleFormSubmission);
